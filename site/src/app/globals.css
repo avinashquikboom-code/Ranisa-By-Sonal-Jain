@@ -110,6 +110,26 @@ textarea {
     radial-gradient(circle at 100% 100%, rgba(177, 139, 53, 0.06) 0%, transparent 40%);
 }
 
+@keyframes ranisa-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ranisa-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ranisa-marquee 28s linear infinite;
+}
+
+.animate-ranisa-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
