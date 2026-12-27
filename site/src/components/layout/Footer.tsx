@@ -25,7 +25,14 @@ export function Footer() {
         aria-hidden="true"
       >
         <circle cx="130" cy="130" r="90" stroke="currentColor" strokeWidth="1" />
-        <circle cx="130" cy="130" r="65" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+        <circle
+          cx="130"
+          cy="130"
+          r="65"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="4 6"
+        />
         {Array.from({ length: 12 }).map((_, i) => (
           <ellipse
             key={i}
@@ -44,16 +51,16 @@ export function Footer() {
       {/* Top thin gold rule */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#064442] via-[#B18B35] to-[#064442]" />
 
-      <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-14 sm:py-16">
+      <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-12 sm:py-14 lg:py-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 text-center"
+          className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr_0.9fr] gap-8 lg:gap-6 items-start"
         >
           {/* Column 1: Brand */}
-          <div className="lg:col-span-3 flex flex-col items-center">
+          <div className="flex flex-col items-center text-center md:col-span-3 lg:col-span-1 lg:pr-4">
             <RanisaLogo variant="light" size="md" />
             <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-xs mx-auto">
               Luxury designer outfits available for rent for weddings,
@@ -61,99 +68,102 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2.5 text-sm text-white/85">
-              <li>
-                <Link href="/" className="hover:text-[#D4B86A] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collections"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  Collections
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/rental-plans"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  Rental Plans
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/virtual-try-on"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  Virtual Try-On
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Mobile 2-column wrapper for Quick Links + Information (unwrapped via md:contents) */}
+          <div className="grid grid-cols-2 gap-6 md:contents">
+            {/* Column 2: Quick Links */}
+            <div className="text-center md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+              <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
+                Quick Links
+              </h3>
+              <ul className="space-y-2.5 text-sm text-white/85">
+                <li>
+                  <Link href="/" className="hover:text-[#D4B86A] transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/collections"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    Collections
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/rental-plans"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    Rental Plans
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/virtual-try-on"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    Virtual Try-On
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Column 3: Information */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
-              Information
-            </h3>
-            <ul className="space-y-2.5 text-sm text-white/85">
-              <li>
-                <Link
-                  href="/how-it-works"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies/rental-policy"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  Rental Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies/terms"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/policies/faqs"
-                  className="hover:text-[#D4B86A] transition-colors"
-                >
-                  FAQs
-                </Link>
-              </li>
-            </ul>
+            {/* Column 3: Information */}
+            <div className="text-center md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+              <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
+                Information
+              </h3>
+              <ul className="space-y-2.5 text-sm text-white/85">
+                <li>
+                  <Link
+                    href="/how-it-works"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    How It Works
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/policies/rental-policy"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    Rental Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/policies/terms"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/policies/faqs"
+                    className="hover:text-[#D4B86A] transition-colors"
+                  >
+                    FAQs
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Column 4: Contact Us */}
-          <div className="lg:col-span-3 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
+          <div className="md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5 text-center md:text-left">
               Contact Us
             </h3>
-            <ul className="space-y-3 text-sm text-white/85 flex flex-col items-center">
+            <ul className="space-y-2.5 md:space-y-3 text-sm text-white/85">
               <li>
                 <a
                   href={BRAND.phoneHref}
-                  className="inline-flex items-center gap-2.5 hover:text-[#D4B86A] transition-colors"
+                  className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors"
                 >
                   <FontAwesomeIcon
                     icon={faPhone}
-                    className="h-3.5 w-3.5 text-[#D4B86A]"
+                    className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
                   />
                   <span>{BRAND.phone}</span>
                 </a>
@@ -161,31 +171,33 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="inline-flex items-center gap-2.5 hover:text-[#D4B86A] transition-colors break-all"
+                  className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors break-all"
                 >
                   <FontAwesomeIcon
                     icon={faEnvelope}
-                    className="h-3.5 w-3.5 text-[#D4B86A]"
+                    className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
                   />
                   <span>{BRAND.email}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5">
-                <FontAwesomeIcon
-                  icon={faLocationDot}
-                  className="h-3.5 w-3.5 text-[#D4B86A]"
-                />
-                <span>{BRAND.location}</span>
+              <li>
+                <div className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent">
+                  <FontAwesomeIcon
+                    icon={faLocationDot}
+                    className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
+                  />
+                  <span>{BRAND.location}</span>
+                </div>
               </li>
             </ul>
           </div>
 
           {/* Column 5: Follow Us */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
+          <div className="flex flex-col items-center text-center md:col-span-3 lg:col-span-1 lg:items-start lg:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
               Follow Us
             </h3>
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center lg:justify-start gap-3">
               <a
                 href={BRAND.instagramHref}
                 target="_blank"
@@ -210,7 +222,7 @@ export function Footer() {
         </motion.div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col items-center justify-center gap-2.5 text-center text-xs text-white/70">
+        <div className="mt-10 lg:mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left text-xs text-white/70">
           <p>
             © {year} {BRAND.fullName}. All rights reserved.
           </p>
