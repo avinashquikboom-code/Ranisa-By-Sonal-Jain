@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
@@ -10,30 +10,54 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const mobileOpen = useSidebarStore((s) => s.mobileOpen);
   const setMobileOpen = useSidebarStore((s) => s.setMobileOpen);
 
+  // Close mobile drawer on Escape key and lock background scrolling while open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen, setMobileOpen]);
+
   return (
-    <div className="flex h-screen overflow-hidden bg-[#FBF8F0]">
-      {/* Desktop Fixed Sidebar */}
+    <div className="flex h-dvh overflow-hidden bg-[#FBF8F0] min-w-0">
+      {/* Desktop Fixed 255px Sidebar (1024px+) */}
       <div className="hidden lg:block h-full shrink-0">
         <Sidebar />
       </div>
 
-      {/* Mobile Drawer Sidebar */}
+      {/* Tablet & Mobile Slide-In Drawer Sidebar (<1024px) */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 z-50 lg:hidden flex"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Admin Navigation Drawer"
+          >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
               className="fixed inset-0 bg-[#064442]/45 backdrop-blur-xs"
             />
             <motion.div
-              initial={{ x: -260 }}
+              initial={{ x: "-100%" }}
               animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="relative z-10 h-full"
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              className="relative z-10 h-full max-w-[85vw]"
             >
               <Sidebar isMobile />
             </motion.div>
@@ -44,8 +68,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       {/* Main Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="max-w-[1440px] mx-auto">{children}</div>
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6">
+          <div className="max-w-[1440px] mx-auto min-w-0">{children}</div>
         </main>
       </div>
     </div>

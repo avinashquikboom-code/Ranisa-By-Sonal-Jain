@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -10,11 +10,23 @@ import { cn } from "@/lib/utils";
 
 export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
-  const collapsed = useSidebarStore((s) => s.collapsed) && !isMobile;
-  const toggleCollapse = useSidebarStore((s) => s.toggleCollapse);
   const setMobileOpen = useSidebarStore((s) => s.setMobileOpen);
+  const [openMenu, setOpenMenu] = useState<string | null>(() => {
+    if (pathname.startsWith("/bookings")) return "bookings";
+    if (pathname.startsWith("/customers")) return "customers";
+    if (pathname.startsWith("/outfits")) return "outfits";
+    if (pathname.startsWith("/content")) return "content";
+    if (pathname.startsWith("/settings")) return "settings";
+    return "bookings";
+  });
 
-  const [openMenu, setOpenMenu] = useState<string | null>("bookings");
+  useEffect(() => {
+    if (pathname.startsWith("/bookings")) setOpenMenu("bookings");
+    else if (pathname.startsWith("/customers")) setOpenMenu("customers");
+    else if (pathname.startsWith("/outfits")) setOpenMenu("outfits");
+    else if (pathname.startsWith("/content")) setOpenMenu("content");
+    else if (pathname.startsWith("/settings")) setOpenMenu("settings");
+  }, [pathname]);
 
   const isActivePath = (href: string) => {
     const clean = href.split("?")[0];
@@ -23,69 +35,56 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
   };
 
   return (
-    <aside
-      className={cn(
-        "relative flex flex-col bg-[#064442] text-white h-full border-r border-[#B18B35]/20 transition-all duration-300 select-none overflow-hidden",
-        collapsed ? "w-[78px]" : "w-[255px]"
-      )}
-    >
-      {/* Subtle decorative gold motif at bottom */}
-      <svg
-        viewBox="0 0 200 180"
-        fill="none"
-        className="pointer-events-none absolute -bottom-10 -left-8 w-48 h-48 text-[#B18B35]/10"
-        aria-hidden="true"
-      >
-        <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="1" />
-        {Array.from({ length: 10 }).map((_, i) => (
-          <ellipse
-            key={i}
-            cx="100"
-            cy="42"
-            rx="12"
-            ry="28"
-            stroke="currentColor"
-            strokeWidth="1"
-            transform={`rotate(${i * 36} 100 100)`}
-          />
-        ))}
-      </svg>
-
-      {/* Brand Header */}
-      <div className="relative px-4 pt-5 pb-4 border-b border-white/10">
-        <div className="flex items-center justify-center">
-          <Link
-            href="/dashboard"
-            onClick={() => isMobile && setMobileOpen(false)}
-            className="flex flex-col items-center flex-1 min-w-0"
-          >
-            {collapsed ? (
-              <span className="h-10 w-10 rounded-xl bg-[#FBF8F0] flex items-center justify-center font-display font-bold text-[#064442] text-lg border border-[#B18B35]/40">
-                R
-              </span>
-            ) : (
-              <>
-                <div className="bg-[#FBF8F0] rounded-xl px-3 py-1.5 w-full flex items-center justify-center border border-[#B18B35]/40">
-                  <Image
-                    src="/images/branding/ranisa-logo.png"
-                    alt="RANISA BY SONAL JAIN"
-                    width={2000}
-                    height={666}
-                    priority
-                    className="h-10 w-auto object-contain"
-                  />
-                </div>
-                <span className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#B18B35]/20 border border-[#D4B86A]/50 text-[#D4B86A] text-[10px] font-semibold uppercase tracking-[0.16em]">
-                  <i className="ri-vip-crown-2-line text-[11px]" />
-                  Admin Panel
-                </span>
-              </>
-            )}
-          </Link>
-        </div>
+    <aside className="relative flex flex-col bg-[#064442] text-white h-full w-[255px] border-r border-[#B18B35]/20 select-none overflow-hidden">
+      {/* Subtle decorative gold motif */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <svg
+          viewBox="0 0 200 180"
+          fill="none"
+          className="absolute -bottom-10 -left-8 w-48 h-48 text-[#B18B35]/10"
+          aria-hidden="true"
+        >
+          <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="1" />
+          {Array.from({ length: 10 }).map((_, i) => (
+            <ellipse
+              key={i}
+              cx="100"
+              cy="42"
+              rx="12"
+              ry="28"
+              stroke="currentColor"
+              strokeWidth="1"
+              transform={`rotate(${i * 36} 100 100)`}
+            />
+          ))}
+        </svg>
       </div>
 
-      {/* Menu */}
+      {/* Brand Header */}
+      <div className="relative px-4 pt-5 pb-4 border-b border-white/10 shrink-0">
+        <Link
+          href="/dashboard"
+          onClick={() => isMobile && setMobileOpen(false)}
+          className="flex flex-col items-center min-w-0"
+        >
+          <div className="bg-[#FBF8F0] rounded-xl px-3 py-1.5 w-full flex items-center justify-center border border-[#B18B35]/40">
+            <Image
+              src="/images/branding/ranisa-logo.png"
+              alt="RANISA BY SONAL JAIN"
+              width={2000}
+              height={666}
+              priority
+              className="h-10 w-auto object-contain"
+            />
+          </div>
+          <span className="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#B18B35]/20 border border-[#D4B86A]/50 text-[#D4B86A] text-[10px] font-semibold uppercase tracking-[0.16em]">
+            <i className="ri-vip-crown-2-line text-[11px]" />
+            Admin Panel
+          </span>
+        </Link>
+      </div>
+
+      {/* Navigation Menu */}
       <nav
         aria-label="Admin navigation"
         className="relative flex-1 overflow-y-auto no-scrollbar px-3 py-4 space-y-1"
@@ -93,16 +92,14 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
         {ADMIN_NAV.map((item) => {
           const active = isActivePath(item.href);
           const hasChildren = Boolean(item.children?.length);
-          const expanded = openMenu === item.id && !collapsed;
+          const expanded = openMenu === item.id;
 
           return (
             <div key={item.id}>
-              {hasChildren && !collapsed ? (
+              {hasChildren ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    setOpenMenu(expanded ? null : item.id)
-                  }
+                  onClick={() => setOpenMenu(expanded ? null : item.id)}
                   className={cn(
                     "w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all cursor-pointer",
                     active
@@ -144,11 +141,9 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
               ) : (
                 <Link
                   href={item.href}
-                  title={collapsed ? item.label : undefined}
                   onClick={() => isMobile && setMobileOpen(false)}
                   className={cn(
                     "flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all",
-                    collapsed && "justify-center px-0",
                     active
                       ? "bg-[#FBF8F0] text-[#064442] shadow-xs"
                       : "text-white/85 hover:bg-white/10 hover:text-white"
@@ -161,7 +156,7 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
                       active ? "text-[#B18B35]" : "text-[#D4B86A]/90"
                     )}
                   />
-                  {!collapsed && <span className="truncate">{item.label}</span>}
+                  <span className="truncate">{item.label}</span>
                 </Link>
               )}
 
@@ -174,10 +169,10 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
                       href={child.href}
                       onClick={() => isMobile && setMobileOpen(false)}
                       className={cn(
-                        "block px-2.5 py-1.5 rounded-lg text-[12.5px] transition-colors",
+                        "block px-2.5 py-2 rounded-lg text-[13.5px] transition-colors",
                         pathname === child.href
-                          ? "text-[#D4B86A] font-semibold bg-white/5"
-                          : "text-white/75 hover:text-white hover:bg-white/5"
+                          ? "text-[#D4B86A] font-semibold bg-[#0C5753]"
+                          : "text-[#FBF8F0]/80 hover:text-white hover:bg-white/10"
                       )}
                     >
                       {child.label}
@@ -190,38 +185,10 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
         })}
       </nav>
 
-      {/* Footer + Bottom Collapse/Expand Toggle */}
-      <div
-        className={cn(
-          "relative px-3.5 py-3 border-t border-white/10 flex items-center gap-2",
-          collapsed ? "justify-center" : "justify-between"
-        )}
-      >
-        {!collapsed && (
-          <div className="min-w-0 text-[11px] text-white/60">
-            <p className="font-medium text-[#D4B86A] truncate">
-              Ranisa Boutique • Vadodara
-            </p>
-            <p className="text-[10px] truncate">Rental Management System</p>
-          </div>
-        )}
-
-        {!isMobile && (
-          <button
-            type="button"
-            onClick={toggleCollapse}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="h-8 w-8 shrink-0 rounded-full bg-[#0C5753] border border-[#D4B86A]/50 text-[#D4B86A] flex items-center justify-center hover:bg-[#B18B35] hover:text-white transition-colors cursor-pointer"
-          >
-            <i
-              className={cn(
-                "text-base",
-                collapsed ? "ri-arrow-right-s-line" : "ri-arrow-left-s-line"
-              )}
-            />
-          </button>
-        )}
+      {/* Footer note */}
+      <div className="relative px-4 py-3 border-t border-white/10 text-[11px] text-white/60 shrink-0">
+        <p className="font-medium text-[#D4B86A]">Ranisa Boutique • Vadodara</p>
+        <p className="text-[10px]">Rental Management System</p>
       </div>
     </aside>
   );

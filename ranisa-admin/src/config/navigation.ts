@@ -23,11 +23,11 @@ export const ADMIN_NAV: NavItem[] = [
     children: [
       { label: "All Bookings", href: "/bookings" },
       { label: "Create Booking", href: "/bookings/new" },
-      { label: "Upcoming Pickups", href: "/bookings?status=Confirmed" },
-      { label: "Active Rentals", href: "/bookings?status=In%20Use" },
-      { label: "Upcoming Returns", href: "/bookings?status=Picked%20Up" },
-      { label: "Completed", href: "/bookings?status=Completed" },
-      { label: "Cancelled", href: "/bookings?status=Cancelled" },
+      { label: "Upcoming Pickups", href: "/bookings/upcoming-pickups" },
+      { label: "Active Rentals", href: "/bookings/active-rentals" },
+      { label: "Upcoming Returns", href: "/bookings/upcoming-returns" },
+      { label: "Completed", href: "/bookings/completed" },
+      { label: "Cancelled", href: "/bookings/cancelled" },
     ],
   },
   {

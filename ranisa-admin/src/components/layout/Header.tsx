@@ -56,7 +56,8 @@ export function Header() {
   }, [query, bookings, outfits]);
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#E7DFCF] px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-white border-b border-[#E7DFCF] px-3.5 sm:px-6 lg:px-8 py-3 lg:py-0 lg:h-[74px] flex flex-col justify-center gap-2.5">
+      <div className="flex items-center justify-between gap-3 w-full min-w-0">
       {/* Left: Mobile toggle + Welcome */}
       <div className="flex items-center gap-3 min-w-0">
         <button
@@ -138,7 +139,7 @@ export function Header() {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 top-12 w-80 max-w-[90vw] bg-white rounded-2xl border border-[#E7DFCF] shadow-xl p-3 z-50">
+            <div className="absolute right-0 top-12 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-[#E7DFCF] shadow-xl p-3 z-50">
               <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[#E7DFCF]">
                 <span className="text-xs font-bold text-[#064442]">
                   Notifications ({unreadCount})
@@ -213,6 +214,47 @@ export function Header() {
             </div>
           )}
         </div>
+      </div>
+      </div>
+
+      {/* Mobile Search Row (<768px) */}
+      <div className="md:hidden relative w-full">
+        <i className="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6D716B] text-sm" />
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search Booking ID, Customer, Outfit..."
+          className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#FBF8F0] border border-[#E7DFCF] text-xs text-[#172D2B] placeholder:text-[#6D716B] focus:outline-none focus:border-[#B18B35]"
+        />
+        {query.trim().length > 0 && (
+          <div className="absolute left-0 right-0 top-11 bg-white rounded-2xl border border-[#E7DFCF] shadow-xl p-2 z-50">
+            {searchResults.length === 0 ? (
+              <p className="text-xs text-[#6D716B] p-2.5 text-center">
+                No matching results.
+              </p>
+            ) : (
+              searchResults.map((res) => (
+                <Link
+                  key={res.key}
+                  href={res.href}
+                  onClick={() => setQuery("")}
+                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[#FBF8F0]"
+                >
+                  <i className={`${res.icon} text-[#B18B35] text-base`} />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#172D2B] truncate">
+                      {res.title}
+                    </p>
+                    <p className="text-[11px] text-[#6D716B] truncate">
+                      {res.sub}
+                    </p>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

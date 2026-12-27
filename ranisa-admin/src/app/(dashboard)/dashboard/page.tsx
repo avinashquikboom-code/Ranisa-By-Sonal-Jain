@@ -11,7 +11,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* 5 Top KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 min-w-0">
         <StatsCard
           index={0}
           title="Total Bookings"
@@ -49,16 +49,18 @@ export default function DashboardPage() {
           iconBgClass="bg-[#D94B4B]/12"
           iconTextClass="text-[#D94B4B]"
         />
-        <StatsCard
-          index={4}
-          title="Revenue (This Month)"
-          value="₹4,98,000"
-          growth="+24% vs last month"
-          icon="ri-money-rupee-circle-line"
-          bgClass="bg-white"
-          iconBgClass="bg-[#B18B35]/15"
-          iconTextClass="text-[#064442]"
-        />
+        <div className="col-span-2 md:col-span-1">
+          <StatsCard
+            index={4}
+            title="Revenue (This Month)"
+            value="₹4,98,000"
+            growth="+24% vs last month"
+            icon="ri-money-rupee-circle-line"
+            bgClass="bg-white"
+            iconBgClass="bg-[#B18B35]/15"
+            iconTextClass="text-[#064442]"
+          />
+        </div>
       </div>
 
       {/* Analytics Row */}
