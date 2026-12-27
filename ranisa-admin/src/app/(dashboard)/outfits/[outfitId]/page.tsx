@@ -14,7 +14,7 @@ export default function OutfitDetailPage() {
   if (!outfit) return null;
 
   return (
-    <div className="max-w-4xl space-y-5">
+    <div className="w-full min-w-0 space-y-5">
       <Link href="/outfits" className="text-xs font-semibold text-[#B18B35]">
         ← Back to Outfits
       </Link>

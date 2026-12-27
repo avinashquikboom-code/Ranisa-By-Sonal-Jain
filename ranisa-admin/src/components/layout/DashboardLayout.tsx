@@ -66,10 +66,10 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       </AnimatePresence>
 
       {/* Main Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 w-full overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6">
-          <div className="max-w-[1440px] mx-auto min-w-0">{children}</div>
+        <main className="flex-1 overflow-y-auto overflow-x-clip px-4 sm:px-5 md:px-6 lg:px-8 py-5 sm:py-7 w-full min-w-0">
+          <div className="w-full max-w-none min-w-0">{children}</div>
         </main>
       </div>
     </div>

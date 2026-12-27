@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAdminStore } from "@/store/admin.store";
+import { PageHeader } from "@/components/common/PageHeader";
+import { FormCard } from "@/components/common/FormCard";
+import { FormField, adminInputClass } from "@/components/common/FormField";
 
 export default function NewBookingPage() {
   const router = useRouter();
@@ -45,101 +48,122 @@ export default function NewBookingPage() {
   };
 
   return (
-    <div className="max-w-2xl space-y-5">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#064442]">
-          Create New Booking
-        </h1>
-        <Link href="/bookings" className="text-xs font-semibold text-[#B18B35]">
-          ← Back to Bookings
-        </Link>
-      </div>
+    <div className="w-full min-w-0 space-y-5">
+      <PageHeader
+        title="Create New Booking"
+        subtitle="Reserve an outfit for a customer and schedule pickup & return dates."
+        action={
+          <Link
+            href="/bookings"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-white border border-[#E8E3D5] text-xs font-semibold text-[#064442] hover:border-[#B18B35]"
+          >
+            <i className="ri-arrow-left-line" />
+            Back to Bookings
+          </Link>
+        }
+      />
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl border border-[#E7DFCF] p-6 space-y-4 shadow-xs"
+      <FormCard
+        title="Booking Information"
+        description="Fill in customer contact details and select rental dates."
+        icon="ri-calendar-check-line"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold mb-1">Customer Name *</label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <FormField label="Customer Name" required>
             <input
               required
               value={customer}
               onChange={(e) => setCustomer(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
+              placeholder="e.g. Priya Sharma"
+              className={adminInputClass}
             />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Phone *</label>
-            <input
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Select Outfit</label>
-            <select
-              value={outfitId}
-              onChange={(e) => setOutfitId(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            >
-              {outfits.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.name} ({o.sku})
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Size</label>
-            <select
-              value={size}
-              onChange={(e) => setSize(e.target.value as "S" | "M" | "L" | "XL")}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            >
-              {["S", "M", "L", "XL"].map((sz) => (
-                <option key={sz}>{sz}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Pickup Date</label>
-            <input
-              type="date"
-              value={pickupDate}
-              onChange={(e) => setPickupDate(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Return Date</label>
-            <input
-              type="date"
-              value={returnDate}
-              onChange={(e) => setReturnDate(e.target.value)}
-              className="w-full h-10 px-3.5 rounded-xl border border-[#E7DFCF] bg-[#FBF8F0] text-sm"
-            />
-          </div>
-        </div>
+          </FormField>
 
-        <button
-          type="submit"
-          className="h-11 px-6 rounded-xl bg-[#064442] text-white text-sm font-semibold hover:bg-[#0C5753] cursor-pointer"
-        >
-          Save Booking
-        </button>
-      </form>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField label="Phone Number" required>
+              <input
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98765 43210"
+                className={adminInputClass}
+              />
+            </FormField>
+            <FormField label="Email Address">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="customer@example.com"
+                className={adminInputClass}
+              />
+            </FormField>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField label="Select Outfit" required>
+              <select
+                value={outfitId}
+                onChange={(e) => setOutfitId(e.target.value)}
+                className={adminInputClass}
+              >
+                {outfits.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name} ({o.sku})
+                  </option>
+                ))}
+              </select>
+            </FormField>
+            <FormField label="Size Selection" required>
+              <select
+                value={size}
+                onChange={(e) =>
+                  setSize(e.target.value as "S" | "M" | "L" | "XL")
+                }
+                className={adminInputClass}
+              >
+                {["S", "M", "L", "XL"].map((sz) => (
+                  <option key={sz}>{sz}</option>
+                ))}
+              </select>
+            </FormField>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField label="Pickup Date" required>
+              <input
+                type="date"
+                value={pickupDate}
+                onChange={(e) => setPickupDate(e.target.value)}
+                className={adminInputClass}
+              />
+            </FormField>
+            <FormField label="Return Date" required>
+              <input
+                type="date"
+                value={returnDate}
+                onChange={(e) => setReturnDate(e.target.value)}
+                className={adminInputClass}
+              />
+            </FormField>
+          </div>
+
+          <div className="pt-3 flex flex-col sm:flex-row gap-3">
+            <button
+              type="submit"
+              className="h-11 px-7 rounded-xl bg-[#064442] text-white text-sm font-semibold hover:bg-[#0C5753] cursor-pointer"
+            >
+              Save Booking
+            </button>
+            <Link
+              href="/bookings"
+              className="h-11 px-6 rounded-xl bg-white border border-[#E8E3D5] text-[#172D2B] text-sm font-semibold inline-flex items-center justify-center hover:bg-[#FBF8F0]"
+            >
+              Cancel
+            </Link>
+          </div>
+        </form>
+      </FormCard>
     </div>
   );
 }

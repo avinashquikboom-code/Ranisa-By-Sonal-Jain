@@ -35,7 +35,7 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
   };
 
   return (
-    <aside className="relative flex flex-col bg-[#064442] text-white h-full w-[255px] border-r border-[#B18B35]/20 select-none overflow-hidden">
+    <aside className="relative flex flex-col bg-[#064442] text-white h-full w-[264px] min-w-[264px] shrink-0 border-r border-[#B18B35]/20 select-none overflow-hidden">
       {/* Subtle decorative gold motif */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <svg

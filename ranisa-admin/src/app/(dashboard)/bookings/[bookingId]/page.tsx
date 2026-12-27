@@ -16,7 +16,7 @@ export default function BookingDetailPage() {
   if (!booking) return null;
 
   return (
-    <div className="max-w-4xl space-y-5">
+    <div className="w-full min-w-0 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
