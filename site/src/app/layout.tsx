@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
@@ -9,21 +9,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 config.autoAddCss = false;
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,11 +36,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${inter.variable} h-full antialiased`}
-    >
-      <body className={`${manrope.className} min-h-full w-full flex flex-col bg-[#FBF8F0] text-[#172D2B] font-sans overflow-x-clip`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+      <body
+        className={`${inter.className} min-h-full w-full flex flex-col bg-[#FBF8F0] text-[#172D2B] font-sans overflow-x-clip`}
+      >
         <AppProviders>
           <AnnouncementBar />
           <Header />

@@ -16,8 +16,8 @@
 
   --color-background: var(--color-ivory);
   --color-foreground: var(--color-ink);
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -34,16 +34,23 @@ html {
 body {
   background-color: #FBF8F0;
   color: #172D2B;
-  font-family: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   width: 100%;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 .font-display {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .font-price {
