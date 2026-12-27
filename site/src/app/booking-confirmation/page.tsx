@@ -25,7 +25,6 @@ import { useRanisaStore } from "@/store/useStore";
 import { useMounted } from "@/hooks/useMounted";
 import { BRAND } from "@/data/site";
 import { formatINR } from "@/lib/utils";
-import { CheckoutProgress } from "@/components/booking/CheckoutProgress";
 
 const SAMPLE_PREVIEW_BOOKING = {
   isPreview: true,
@@ -281,9 +280,6 @@ export default function BookingConfirmationPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-8 sm:py-10 lg:py-12 overflow-x-hidden">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
-        {/* 4-Step Progress Indicator */}
-        <CheckoutProgress currentStep={4} className="mb-6 sm:mb-8" />
-
         {/* Success Hero Area */}
         <section className="text-center mb-10 sm:mb-12">
           <div className="relative inline-flex items-center justify-center mb-5">

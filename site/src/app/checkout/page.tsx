@@ -32,7 +32,6 @@ import { useRanisaStore } from "@/store/useStore";
 import { useMounted } from "@/hooks/useMounted";
 import { cn, formatINR } from "@/lib/utils";
 import type { BookingRecord } from "@/types";
-import { CheckoutProgress } from "@/components/booking/CheckoutProgress";
 
 type PaymentOptionId = "upi" | "card" | "netbanking" | "wallets";
 
@@ -235,9 +234,6 @@ export default function CheckoutPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-8 sm:py-10 lg:py-12">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
-        {/* Progress Indicator */}
-        <CheckoutProgress currentStep={3} className="mb-4 sm:mb-6" />
-
         {/* Heading */}
         <div className="flex items-start gap-3.5 mb-8">
           <div className="h-12 w-12 rounded-xl bg-[#F3EAD3] border border-[#B18B35]/35 flex items-center justify-center shrink-0 mt-0.5">
