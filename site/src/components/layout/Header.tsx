@@ -57,7 +57,7 @@ export function Header() {
             : "bg-[#FBF8F0] border-[#E7DFCF]/80"
         )}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] sm:h-[82px] flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 h-[72px] sm:h-[82px] flex items-center justify-between gap-4">
           {/* Left: Logo */}
           <div className="shrink-0">
             <RanisaLogo size="md" />

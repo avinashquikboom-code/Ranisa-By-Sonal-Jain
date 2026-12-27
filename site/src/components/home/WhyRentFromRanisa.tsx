@@ -18,7 +18,7 @@ export function WhyRentFromRanisa() {
       aria-label="Why Rent From Ranisa"
       className="bg-[#064442] text-white border-y border-[#B18B35]/35"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-10 sm:py-12">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-6">
           {/* Left Title */}
           <div className="lg:w-[230px] xl:w-[260px] shrink-0 text-center lg:text-left lg:pr-6 lg:border-r lg:border-[#B18B35]/35">

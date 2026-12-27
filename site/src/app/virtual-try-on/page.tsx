@@ -121,7 +121,7 @@ export default function VirtualTryOnPage() {
 
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SectionHeading
           title="Virtual Try-On Studio"
           subtitle="Preview our curated designer silhouettes with your photo. Currently running in honest preview mode until a live AI provider is connected."

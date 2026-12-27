@@ -195,7 +195,7 @@ export default function AccountPage() {
 
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[#E7DFCF]">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#B18B35] font-semibold">

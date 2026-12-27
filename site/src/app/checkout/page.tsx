@@ -234,7 +234,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-8 sm:py-10 lg:py-12">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         {/* Progress Indicator */}
         <CheckoutProgress currentStep={3} className="mb-4 sm:mb-6" />
 

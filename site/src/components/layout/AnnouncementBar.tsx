@@ -8,7 +8,7 @@ import { BRAND } from "@/data/site";
 export function AnnouncementBar() {
   return (
     <div className="bg-[#064442] text-white text-[11px] sm:text-xs">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-9 flex items-center justify-between gap-3">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 h-9 flex items-center justify-between gap-3">
         {/* Left: Location */}
         <div className="hidden md:flex items-center gap-1.5 text-white/90 shrink-0">
           <FontAwesomeIcon

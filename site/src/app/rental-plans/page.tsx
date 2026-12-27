@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RentalPlansPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SectionHeading
           title="Flexible Rental Plans"
           subtitle="Thoughtfully structured durations for local celebrations, multi-day weddings, and destination events."

@@ -149,7 +149,7 @@ export function HeroSection() {
       onTouchEnd={handleTouchEnd}
       className="relative w-full bg-[#F5EFE0] overflow-hidden border-b border-[#E7DFCF]"
     >
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center min-h-[580px] lg:min-h-[610px]">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center min-h-[580px] lg:min-h-[610px]">
         {/* Left Content (~50%) */}
         <div className="lg:col-span-6 px-5 sm:px-8 lg:pl-16 lg:pr-10 pt-8 pb-8 lg:py-14 flex flex-col justify-center order-2 lg:order-1 z-10">
           <div

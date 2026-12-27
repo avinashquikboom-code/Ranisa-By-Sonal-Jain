@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen">
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+      <section className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-14 sm:py-20">
         <SectionHeading
           title="About Ranisa By Sonal Jain"
           subtitle="Bringing royal Indian couture within effortless reach for every celebration."

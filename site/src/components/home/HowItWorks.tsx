@@ -144,7 +144,7 @@ export function HowItWorks() {
       aria-label="How It Works"
       className="bg-[#FBF8F0] py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-10"
     >
-      <div className="relative max-w-[1440px] mx-auto bg-[#FBF8F0] border border-[#B18B35]/45 rounded-2xl px-5 sm:px-8 lg:px-12 py-10 sm:py-12 overflow-hidden">
+      <div className="relative w-full bg-[#FBF8F0] border border-[#B18B35]/45 rounded-2xl px-5 sm:px-8 lg:px-12 py-10 sm:py-12 overflow-hidden">
         {/* Subtle floral line-art corners */}
         <SubtleFloralCorner className="pointer-events-none absolute top-0 left-0 w-24 sm:w-32 text-[#B18B35]/28" />
         <SubtleFloralCorner className="pointer-events-none absolute top-0 right-0 w-24 sm:w-32 text-[#B18B35]/28 -scale-x-100" />

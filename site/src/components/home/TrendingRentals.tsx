@@ -13,7 +13,7 @@ export function TrendingRentals() {
       aria-label="Trending Rentals"
       className="py-14 sm:py-16 lg:py-20 bg-white border-y border-[#E7DFCF]/80"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SectionHeading title="Trending Rentals" />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">

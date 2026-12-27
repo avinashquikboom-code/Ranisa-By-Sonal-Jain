@@ -280,7 +280,7 @@ export default function BookingConfirmationPage() {
 
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-8 sm:py-10 lg:py-12 overflow-x-hidden">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         {/* 4-Step Progress Indicator */}
         <CheckoutProgress currentStep={4} className="mb-6 sm:mb-8" />
 

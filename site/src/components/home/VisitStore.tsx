@@ -68,7 +68,7 @@ export function VisitStore() {
       aria-label="Visit Our Store"
       className="bg-[#FBF8F0] py-14 sm:py-16 lg:py-20 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#E7DFCF] bg-white shadow-[0_12px_32px_rgba(6,68,66,0.06)]">
           {/* Left: Storefront image with subtle reveal & parallax */}
           <motion.div

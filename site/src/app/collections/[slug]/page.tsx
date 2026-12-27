@@ -34,7 +34,7 @@ export default async function CollectionDetailPage({
             className="object-cover object-center"
           />
         </div>
-        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+        <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-14 sm:py-16">
           <nav className="flex items-center gap-1.5 text-xs text-white/75 mb-4">
             <Link href="/" className="hover:text-[#D4B86A]">
               Home
@@ -55,7 +55,7 @@ export default async function CollectionDetailPage({
         </div>
       </section>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-12 sm:py-16">
         <CollectionCatalog
           products={matching}
           fixedCollectionSlug={collection.slug}

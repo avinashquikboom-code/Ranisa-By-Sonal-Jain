@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function CollectionsPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         <SectionHeading
           title="Our Designer Collections"
           subtitle="Curated heirloom craftsmanship available on flexible 3, 5, and 7 day rentals."

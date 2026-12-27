@@ -44,7 +44,7 @@ export function Footer() {
       {/* Top thin gold rule */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#064442] via-[#B18B35] to-[#064442]" />
 
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
+      <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-14 sm:py-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

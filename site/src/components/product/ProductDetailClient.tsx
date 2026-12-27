@@ -296,7 +296,7 @@ export function ProductDetailClient({
 
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-5 sm:py-8 overflow-x-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
