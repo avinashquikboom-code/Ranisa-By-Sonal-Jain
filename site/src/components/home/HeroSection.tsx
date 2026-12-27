@@ -151,19 +151,20 @@ export function HeroSection() {
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center min-h-[580px] lg:min-h-[610px]">
         {/* Left Content (~50%) */}
-        <div className="lg:col-span-6 px-5 sm:px-8 lg:pl-16 lg:pr-10 pt-8 pb-8 lg:py-14 flex flex-col justify-center order-2 lg:order-1 z-10">
+        <div className="hero-content lg:col-span-6 px-5 sm:px-8 lg:pl-16 lg:pr-10 pt-8 pb-8 lg:py-14 flex flex-col justify-center order-2 lg:order-1 z-10">
           <div
             key={slide.id}
-            className="min-h-[255px] sm:min-h-[275px] flex flex-col justify-center transition-all duration-[800ms] ease-out motion-reduce:transition-none"
+            className="min-h-[255px] sm:min-h-[275px] flex flex-col justify-center max-md:items-center w-full transition-all duration-[800ms] ease-out motion-reduce:transition-none"
           >
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <div className="hero-eyebrow flex flex-wrap items-center max-md:justify-center gap-2.5 mb-4">
               <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#B18B35]">
                 <span className="h-px w-6 bg-[#B18B35]" aria-hidden="true" />
                 {slide.eyebrow}
+                <span className="md:hidden h-px w-6 bg-[#B18B35]" aria-hidden="true" />
               </span>
             </div>
 
-            <h1 className="font-display text-[2.25rem] sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.1] tracking-tight">
+            <h1 className="hero-title font-display text-[2.25rem] sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.1] tracking-tight">
               <span className="block text-[#064442]">
                 {slide.headlineLine1}
               </span>
@@ -172,14 +173,14 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="mt-5 text-[15px] sm:text-base text-[#6D716B] max-w-lg leading-relaxed">
+            <p className="hero-description mt-5 text-[15px] sm:text-base text-[#6D716B] max-w-lg leading-relaxed">
               {slide.description}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="hero-cta mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-2.5 h-12 px-8 rounded-full bg-[#064442] text-white text-sm font-medium hover:bg-[#0C5753] shadow-md hover:shadow-lg transition-all duration-200 group"
+                className="inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-full bg-[#064442] text-white text-sm font-medium hover:bg-[#0C5753] shadow-md hover:shadow-lg transition-all duration-200 group"
               >
                 <span>{slide.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -188,7 +189,7 @@ export function HeroSection() {
           </div>
 
           {/* 4 Compact Benefits */}
-          <div className="mt-7 pt-6 border-t border-[#E7DFCF] grid grid-cols-2 gap-x-4 gap-y-3.5 max-w-lg">
+          <div className="hero-features mt-7 pt-6 border-t border-[#E7DFCF] grid grid-cols-2 gap-x-4 gap-y-3.5 w-full max-w-lg text-left">
             {HERO_BENEFITS.map((benefit, idx) => {
               const Icon = benefitIcons[idx];
               return (
@@ -292,7 +293,7 @@ export function HeroSection() {
       <div
         role="tablist"
         aria-label="Hero slide pagination"
-        className="w-full py-4 lg:py-0 lg:absolute lg:bottom-5 lg:left-1/2 lg:-translate-x-1/2 z-30 flex items-center justify-center gap-2.5"
+        className="hero-pagination w-full py-4 lg:py-0 lg:absolute lg:bottom-5 lg:left-1/2 lg:-translate-x-1/2 z-30 flex items-center justify-center gap-2.5"
       >
         {HERO_SLIDES.map((s, idx) => {
           const isActive = idx === activeIndex;
