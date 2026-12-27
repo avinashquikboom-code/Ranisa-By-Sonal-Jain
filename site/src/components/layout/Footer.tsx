@@ -50,19 +50,19 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 text-center"
         >
           {/* Column 1: Brand */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 flex flex-col items-center">
             <RanisaLogo variant="light" size="md" />
-            <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-xs">
+            <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-xs mx-auto">
               Luxury designer outfits available for rent for weddings,
               receptions, festivals, and cherished celebrations in Vadodara.
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
             <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
               Quick Links
             </h3>
@@ -100,7 +100,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Information */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
             <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
               Information
             </h3>
@@ -141,11 +141,11 @@ export function Footer() {
           </div>
 
           {/* Column 4: Contact Us */}
-          <div className="lg:col-span-3 lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+          <div className="lg:col-span-3 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
             <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
               Contact Us
             </h3>
-            <ul className="space-y-3 text-sm text-white/85">
+            <ul className="space-y-3 text-sm text-white/85 flex flex-col items-center">
               <li>
                 <a
                   href={BRAND.phoneHref}
@@ -181,11 +181,11 @@ export function Footer() {
           </div>
 
           {/* Column 5: Follow Us */}
-          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+          <div className="lg:col-span-2 lg:border-l lg:border-[#B18B35]/25 lg:px-4 flex flex-col items-center">
             <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-4">
               Follow Us
             </h3>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               <a
                 href={BRAND.instagramHref}
                 target="_blank"
@@ -210,11 +210,11 @@ export function Footer() {
         </motion.div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
+        <div className="mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col items-center justify-center gap-2.5 text-center text-xs text-white/70">
           <p>
             © {year} {BRAND.fullName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center justify-center gap-5">
             <Link
               href="/policies/privacy-policy"
               className="hover:text-[#D4B86A] transition-colors"
