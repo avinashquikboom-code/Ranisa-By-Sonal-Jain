@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+
+@theme inline {
+  --color-teal-primary: #064442;
+  --color-teal-secondary: #0C5753;
+  --color-gold: #B18B35;
+  --color-gold-light: #D4B86A;
+  --color-ivory: #FBF8F0;
+  --color-ivory-warm: #F5EFE0;
+  --color-surface: #FFFFFF;
+  --color-ink: #172D2B;
+  --color-ink-muted: #6D716B;
+  --color-success: #159447;
+  --color-warning: #D49A22;
+  --color-danger: #D94B4B;
+  --color-border-warm: #E7DFCF;
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #FBF8F0;
+  color: #172D2B;
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

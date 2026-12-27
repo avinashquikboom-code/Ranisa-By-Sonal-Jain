@@ -1,0 +1,346 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRoleType {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  BOOKING_STAFF
+  INVENTORY_STAFF
+  FINANCE_STAFF
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  READY_FOR_PICKUP
+  PICKED_UP
+  ACTIVE_RENTAL
+  RETURN_DUE
+  RETURNED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum OutfitStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+  ARCHIVED
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        AdminRoleType @unique
+  description String?
+  permissions Permission[]
+  users       AdminUser[]
+  createdAt   DateTime     @default(now())
+}
+
+model Permission {
+  id       String @id @default(cuid())
+  code     String @unique
+  module   String
+  roles    Role[]
+}
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  phone        String?
+  passwordHash String
+  roleId       String
+  role         Role       @relation(fields: [roleId], references: [id])
+  isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?
+  auditLogs    AuditLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Customer {
+  id        String            @id @default(cuid())
+  fullName  String
+  phone     String            @unique
+  email     String?
+  notes     String?
+  addresses CustomerAddress[]
+  bookings  Booking[]
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model CustomerAddress {
+  id          String   @id @default(cuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  label       String
+  addressLine String
+  city        String
+  state       String
+  pincode     String
+  isDefault   Boolean  @default(false)
+}
+
+model OutfitCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  imageUrl    String?
+  outfits     Outfit[]
+  createdAt   DateTime @default(now())
+}
+
+model Outfit {
+  id              String               @id @default(cuid())
+  sku             String               @unique
+  name            String
+  slug            String               @unique
+  description     String?
+  categoryId      String
+  category        OutfitCategory       @relation(fields: [categoryId], references: [id])
+  rentalPrice3Day Int
+  rentalPrice5Day Int
+  rentalPrice7Day Int
+  originalValue   Int
+  securityDeposit Int
+  fabric          String?
+  workDetails     String?
+  color           String
+  status          OutfitStatus         @default(AVAILABLE)
+  isFeatured      Boolean              @default(false)
+  images          OutfitImage[]
+  variants        OutfitVariant[]
+  availability    OutfitAvailability[]
+  bookingItems    BookingItem[]
+  maintenance     MaintenanceRecord[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+}
+
+model OutfitImage {
+  id        String  @id @default(cuid())
+  outfitId  String
+  outfit    Outfit  @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+}
+
+model OutfitVariant {
+  id       String @id @default(cuid())
+  outfitId String
+  outfit   Outfit @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  size     String
+  color    String
+  stockQty Int    @default(1)
+}
+
+model OutfitAvailability {
+  id        String   @id @default(cuid())
+  outfitId  String
+  outfit    Outfit   @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  startDate DateTime
+  endDate   DateTime
+  reason    String
+}
+
+model Booking {
+  id              String                 @id @default(cuid())
+  bookingRef      String                 @unique
+  customerId      String
+  customer        Customer               @relation(fields: [customerId], references: [id])
+  status          BookingStatus          @default(PENDING)
+  pickupDate      DateTime
+  returnDate      DateTime
+  eventType       String?
+  deliveryMethod  String                 @default("STORE_PICKUP")
+  rentalTotal     Int
+  depositTotal    Int
+  grandTotal      Int
+  items           BookingItem[]
+  history         BookingStatusHistory[]
+  payments        Payment[]
+  securityDeposit SecurityDeposit?
+  pickup          Pickup?
+  returnRecord    Return?
+  invoice         Invoice?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  @@index([pickupDate, returnDate])
+  @@index([status])
+}
+
+model BookingItem {
+  id          String @id @default(cuid())
+  bookingId   String
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  outfitId    String
+  outfit      Outfit @relation(fields: [outfitId], references: [id])
+  size        String
+  durationDay Int
+  rentalPrice Int
+  deposit     Int
+}
+
+model BookingStatusHistory {
+  id         String        @id @default(cuid())
+  bookingId  String
+  booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  fromStatus BookingStatus?
+  toStatus   BookingStatus
+  note       String?
+  createdAt  DateTime      @default(now())
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  bookingId     String
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+  transactionId String?       @unique
+  provider      String
+  method        String
+  amount        Int
+  status        PaymentStatus @default(PENDING)
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+}
+
+model SecurityDeposit {
+  id        String   @id @default(cuid())
+  bookingId String   @unique
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+  amount    Int
+  refunded  Int      @default(0)
+  status    String   @default("HELD")
+  refunds   Refund[]
+  updatedAt DateTime @updatedAt
+}
+
+model Refund {
+  id        String          @id @default(cuid())
+  depositId String
+  deposit   SecurityDeposit @relation(fields: [depositId], references: [id])
+  amount    Int
+  reason    String?
+  processedAt DateTime      @default(now())
+}
+
+model Pickup {
+  id          String    @id @default(cuid())
+  bookingId   String    @unique
+  booking     Booking   @relation(fields: [bookingId], references: [id])
+  scheduledAt DateTime
+  pickedUpAt  DateTime?
+  notes       String?
+}
+
+model Return {
+  id          String            @id @default(cuid())
+  bookingId   String            @unique
+  booking     Booking           @relation(fields: [bookingId], references: [id])
+  dueAt       DateTime
+  receivedAt  DateTime?
+  inspection  ReturnInspection?
+}
+
+model ReturnInspection {
+  id            String         @id @default(cuid())
+  returnId      String         @unique
+  returnRecord  Return         @relation(fields: [returnId], references: [id])
+  condition     String
+  notes         String?
+  damageReports DamageReport[]
+  inspectedAt   DateTime       @default(now())
+}
+
+model DamageReport {
+  id           String           @id @default(cuid())
+  inspectionId String
+  inspection   ReturnInspection @relation(fields: [inspectionId], references: [id])
+  description  String
+  chargeAmount Int              @default(0)
+  photoUrl     String?
+}
+
+model MaintenanceRecord {
+  id          String    @id @default(cuid())
+  outfitId    String
+  outfit      Outfit    @relation(fields: [outfitId], references: [id])
+  type        String
+  status      String    @default("PENDING")
+  cost        Int       @default(0)
+  notes       String?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+}
+
+model Coupon {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  discountType  String
+  discountValue Int
+  minBooking    Int      @default(0)
+  usageLimit    Int?
+  usedCount     Int      @default(0)
+  startsAt      DateTime
+  endsAt        DateTime
+  isActive      Boolean  @default(true)
+}
+
+model Promotion {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  bannerUrl String?
+  startsAt  DateTime
+  endsAt    DateTime
+  isActive  Boolean  @default(true)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  type      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  bookingId     String   @unique
+  booking       Booking  @relation(fields: [bookingId], references: [id])
+  invoiceNumber String   @unique
+  pdfUrl        String?
+  issuedAt      DateTime @default(now())
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  adminId   String?
+  admin     AdminUser? @relation(fields: [adminId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  metaJson  String?
+  createdAt DateTime   @default(now())
+}
