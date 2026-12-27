@@ -214,7 +214,7 @@ export function Header() {
 
             <Link
               href="/collections"
-              className="hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-4 sm:px-5 ml-1 rounded-full bg-[#064442] text-white text-xs sm:text-sm font-medium hover:bg-[#0C5753] shadow-sm transition-all duration-200 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-4 sm:px-5 ml-1 rounded-full bg-[#064442] text-white text-xs sm:text-sm font-bold hover:bg-[#0C5753] shadow-sm transition-all duration-200 whitespace-nowrap"
             >
               <Calendar className="h-4 w-4 text-[#D4B86A]" />
               <span>Book Your Outfit</span>

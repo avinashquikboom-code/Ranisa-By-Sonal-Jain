@@ -143,7 +143,7 @@ export function MobileNavigation({
               <Link
                 href="/collections"
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 w-full h-11 rounded-full bg-[#064442] text-white text-sm font-medium hover:bg-[#0C5753] transition-colors"
+                className="flex items-center justify-center gap-2 w-full h-11 rounded-full bg-[#064442] text-white text-sm font-bold hover:bg-[#0C5753] transition-colors"
               >
                 <Calendar className="h-4 w-4 text-[#D4B86A]" />
                 Book Your Outfit
