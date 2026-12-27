@@ -40,13 +40,16 @@ export function Header() {
     cn(
       "relative text-[14px] font-medium transition-colors duration-200 py-1",
       active ? "text-[#064442]" : "text-[#172D2B] hover:text-[#064442]",
-      active &&
-        "after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1.5px] after:bg-[#B18B35]"
+      "after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1.5px] after:bg-[#B18B35] after:origin-left after:transition-transform after:duration-300",
+      active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
     );
 
   return (
     <>
-      <header
+      <motion.header
+        initial={{ y: -12, opacity: 0.9 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "sticky top-0 z-40 w-full transition-all duration-300 border-b",
           scrolled
@@ -227,7 +230,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <MobileNavigation
         open={mobileOpen}

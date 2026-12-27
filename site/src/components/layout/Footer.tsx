@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPhone,
@@ -42,7 +45,13 @@ export function Footer() {
       <div className="h-[2px] w-full bg-gradient-to-r from-[#064442] via-[#B18B35] to-[#064442]" />
 
       <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"
+        >
           {/* Column 1: Brand */}
           <div className="lg:col-span-3">
             <RanisaLogo variant="light" size="md" />
@@ -198,7 +207,7 @@ export function Footer() {
             </div>
             <p className="mt-4 text-xs text-white/65">{BRAND.hours}</p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Bottom Copyright Bar */}
         <div className="mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   ChevronLeft,
@@ -15,6 +17,8 @@ import {
 import { HERO_BENEFITS, HERO_SLIDES } from "@/data/site";
 import { cn } from "@/lib/utils";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const benefitIcons = [Crown, Tag, Sparkles, CalendarCheck];
 const AUTOPLAY_INTERVAL_MS = 4000;
 
@@ -26,7 +30,37 @@ export function HeroSection() {
   const [timerResetKey, setTimerResetKey] = useState(0);
 
   const touchStartX = useRef<number | null>(null);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroMediaParallaxRef = useRef<HTMLDivElement | null>(null);
   const totalSlides = HERO_SLIDES.length;
+
+  // Subtle desktop-only scroll parallax for hero photography
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.innerWidth < 1024
+    ) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      if (heroMediaParallaxRef.current) {
+        gsap.to(heroMediaParallaxRef.current, {
+          y: 26,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroSectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
+    }, heroSectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const goToSlide = useCallback(
     (nextIndex: number) => {
@@ -106,6 +140,7 @@ export function HeroSection() {
 
   return (
     <section
+      ref={heroSectionRef}
       aria-label="Featured Collections"
       aria-roledescription="carousel"
       onMouseEnter={() => setIsHovered(true)}
@@ -175,6 +210,10 @@ export function HeroSection() {
 
         {/* Right Editorial Model Image (~50%) */}
         <div className="lg:col-span-6 relative h-[360px] sm:h-[460px] lg:h-[610px] w-full order-1 lg:order-2 overflow-hidden bg-[#F5EFE0]">
+          <div
+            ref={heroMediaParallaxRef}
+            className="absolute -inset-y-6 inset-x-0"
+          >
           {HERO_SLIDES.map((item, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -215,6 +254,7 @@ export function HeroSection() {
               </div>
             );
           })}
+          </div>
 
           {/* Soft warm edge blend */}
           <div
