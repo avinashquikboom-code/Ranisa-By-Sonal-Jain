@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, ArrowRight, ShieldCheck } from "lucide-react";
 import { RENTAL_PLANS } from "@/data/site";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -15,10 +14,33 @@ export default function RentalPlansPage() {
   return (
     <div className="bg-[#FBF8F0] min-h-screen py-12 sm:py-16">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
-        <SectionHeading
-          title="Flexible Rental Plans"
-          subtitle="Thoughtfully structured durations for local celebrations, multi-day weddings, and destination events."
-        />
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-4 sm:gap-6">
+            <span
+              className="h-px w-10 sm:w-24 md:w-32 bg-gradient-to-r from-transparent to-[#B18B35]"
+              aria-hidden="true"
+            />
+            <span
+              className="h-1.5 w-1.5 rotate-45 bg-[#B18B35] shrink-0 hidden sm:block"
+              aria-hidden="true"
+            />
+            <h1 className="font-price text-2xl sm:text-3xl md:text-[2.25rem] font-bold tracking-tight leading-tight text-[#064442]">
+              Flexible Rental Plans
+            </h1>
+            <span
+              className="h-1.5 w-1.5 rotate-45 bg-[#B18B35] shrink-0 hidden sm:block"
+              aria-hidden="true"
+            />
+            <span
+              className="h-px w-10 sm:w-24 md:w-32 bg-gradient-to-l from-transparent to-[#B18B35]"
+              aria-hidden="true"
+            />
+          </div>
+          <p className="mt-3 font-price text-sm sm:text-base max-w-xl mx-auto text-[#6D716B]">
+            Thoughtfully structured durations for local celebrations, multi-day
+            weddings, and destination events.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {RENTAL_PLANS.map((plan) => (
@@ -39,7 +61,7 @@ export default function RentalPlansPage() {
                 )}
               </div>
 
-              <h2 className="font-display text-2xl font-semibold text-[#064442]">
+              <h2 className="font-price text-xl sm:text-2xl font-bold text-[#064442]">
                 {plan.title}
               </h2>
               <p className="mt-2 font-price text-sm text-[#6D716B] leading-relaxed">
@@ -88,7 +110,7 @@ export default function RentalPlansPage() {
           <div className="flex items-start gap-4">
             <ShieldCheck className="h-6 w-6 text-[#B18B35] shrink-0 mt-0.5" />
             <div className="font-price text-sm text-[#6D716B] leading-relaxed">
-              <h3 className="font-display text-xl font-semibold text-[#064442] mb-1">
+              <h3 className="font-price text-lg sm:text-xl font-bold text-[#064442] mb-1">
                 Transparent Deposit, Care &amp; Return Policy
               </h3>
               <p>
