@@ -46,6 +46,11 @@ body {
   letter-spacing: -0.01em;
 }
 
+.font-price {
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Subtle gold hairline divider */
 .gold-rule {
   height: 1px;

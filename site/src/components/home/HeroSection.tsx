@@ -147,7 +147,7 @@ export function HeroSection() {
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full bg-[#F5EFE0] overflow-hidden border-b border-[#E7DFCF]"
+      className="relative w-full bg-[#FBF8F0] overflow-hidden border-b border-[#E7DFCF]"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center min-h-[580px] lg:min-h-[610px]">
         {/* Left Content (~50%) */}
@@ -208,8 +208,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Editorial Model Image (~50%) */}
-        <div className="lg:col-span-6 relative h-[380px] sm:h-[480px] lg:h-[620px] xl:h-[660px] w-full order-1 lg:order-2 overflow-hidden bg-[#F5EFE0]">
+        {/* Right Editorial Model Image (~50%) seamlessly blended into #FBF8F0 */}
+        <div className="lg:col-span-6 relative h-[380px] sm:h-[480px] lg:h-[620px] xl:h-[660px] w-full order-1 lg:order-2 overflow-hidden bg-[#FBF8F0]">
           <div
             ref={heroMediaParallaxRef}
             className="absolute inset-0 w-full h-full"
@@ -260,13 +260,29 @@ export function HeroSection() {
             })}
           </div>
 
-          {/* Soft warm edge blend */}
+          {/* Seamless editorial gradient blend into #FBF8F0 ivory canvas */}
           <div
-            className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#F5EFE0] to-transparent pointer-events-none z-20"
+            className="hidden lg:block absolute inset-y-0 left-0 w-48 xl:w-64 pointer-events-none z-20"
+            style={{
+              background:
+                "linear-gradient(90deg, #FBF8F0 0%, rgba(251,248,240,0.92) 18%, rgba(251,248,240,0.55) 45%, rgba(251,248,240,0.18) 72%, rgba(251,248,240,0) 100%)",
+            }}
             aria-hidden="true"
           />
           <div
-            className="lg:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#F5EFE0] to-transparent pointer-events-none z-20"
+            className="hidden lg:block absolute inset-x-0 bottom-0 h-20 pointer-events-none z-20"
+            style={{
+              background:
+                "linear-gradient(0deg, rgba(251,248,240,0.65) 0%, rgba(251,248,240,0) 100%)",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="lg:hidden absolute inset-x-0 bottom-0 h-24 pointer-events-none z-20"
+            style={{
+              background:
+                "linear-gradient(0deg, #FBF8F0 0%, rgba(251,248,240,0.75) 40%, rgba(251,248,240,0) 100%)",
+            }}
             aria-hidden="true"
           />
         </div>

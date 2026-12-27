@@ -19,6 +19,7 @@ import {
 } from "@/lib/fabricEstimation";
 import { PageHeader } from "@/components/common/PageHeader";
 import { FormCard } from "@/components/common/FormCard";
+import { FixedActionBar } from "@/components/common/FixedActionBar";
 
 function OutfitMeasurementIllustration() {
   return (
@@ -182,7 +183,7 @@ export default function FabricEstimationPage() {
   );
 
   return (
-    <div className="w-full min-w-0 space-y-5 pb-24">
+    <div className="w-full min-w-0 space-y-5 pb-32 sm:pb-24">
       <PageHeader
         title="Measurement & Fabric Estimation"
         subtitle="Add customer measurements and get automatic fabric calculation for outfit stitching."
@@ -457,12 +458,12 @@ export default function FabricEstimationPage() {
         </aside>
       </div>
 
-      {/* Sticky Bottom Action Bar */}
-      <div className="sticky bottom-0 z-20 -mx-4 sm:-mx-5 md:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-white/95 backdrop-blur-md border-t border-[#E8E3D5] flex flex-wrap items-center justify-between gap-3">
+      {/* Fixed Bottom Action Bar aligned to content area */}
+      <FixedActionBar>
         <div className="flex items-center gap-3">
           <Link
             href="/measurements"
-            className="h-10 px-4 rounded-xl bg-[#FBF8F0] border border-[#E8E3D5] text-xs sm:text-sm font-semibold text-[#172D2B] inline-flex items-center gap-1.5"
+            className="h-10 px-4 rounded-xl bg-[#FBF8F0] border border-[#E8E3D5] text-xs sm:text-sm font-semibold text-[#172D2B] inline-flex items-center gap-1.5 hover:border-[#B18B35] transition-colors"
           >
             <i className="ri-arrow-left-line" />
             Back
@@ -475,18 +476,18 @@ export default function FabricEstimationPage() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 ml-auto w-full sm:w-auto justify-end">
           <button
             type="button"
             onClick={handleSaveTemplate}
-            className="h-10 px-4 rounded-xl bg-white border border-[#B18B35] text-[#064442] text-xs sm:text-sm font-semibold hover:bg-[#FBF3DF] cursor-pointer"
+            className="h-10 px-4 rounded-xl bg-white border border-[#B18B35] text-[#064442] text-xs sm:text-sm font-semibold hover:bg-[#FBF3DF] transition-colors cursor-pointer"
           >
             Save as Template
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-10 px-4 rounded-xl bg-white border border-[#064442] text-[#064442] text-xs sm:text-sm font-semibold hover:bg-[#FBF8F0] cursor-pointer inline-flex items-center gap-1.5"
+            className="h-10 px-4 rounded-xl bg-white border border-[#064442] text-[#064442] text-xs sm:text-sm font-semibold hover:bg-[#FBF8F0] transition-colors cursor-pointer inline-flex items-center gap-1.5"
           >
             <i className="ri-printer-line" />
             Print / PDF
@@ -494,12 +495,12 @@ export default function FabricEstimationPage() {
           <button
             type="button"
             onClick={handleSaveMeasurement}
-            className="h-10 px-5 rounded-xl bg-[#064442] text-white text-xs sm:text-sm font-semibold hover:bg-[#0C5753] cursor-pointer"
+            className="h-10 px-5 rounded-xl bg-[#064442] text-white text-xs sm:text-sm font-semibold hover:bg-[#0C5753] transition-colors cursor-pointer flex-1 sm:flex-none"
           >
             Save Measurement
           </button>
         </div>
-      </div>
+      </FixedActionBar>
     </div>
   );
 }

@@ -20,37 +20,42 @@ export default function RentalPlansPage() {
           subtitle="Thoughtfully structured durations for local celebrations, multi-day weddings, and destination events."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {RENTAL_PLANS.map((plan) => (
             <div
               key={plan.id}
               className={cn(
-                "rounded-3xl border p-7 flex flex-col bg-white shadow-xs transition-shadow hover:shadow-md",
+                "rounded-3xl border p-7 flex flex-col bg-white shadow-xs transition-shadow hover:shadow-md h-full",
                 plan.popular
                   ? "border-[#B18B35] ring-1 ring-[#B18B35]/30"
                   : "border-[#E7DFCF]"
               )}
             >
-              {plan.popular && (
-                <span className="self-start px-3 py-1 rounded-full bg-[#F3EAD3] text-[#064442] text-[11px] font-semibold uppercase tracking-wider mb-3">
-                  Most Popular
-                </span>
-              )}
+              <div className="min-h-[32px] mb-2">
+                {plan.popular && (
+                  <span className="inline-flex px-3 py-1 rounded-full bg-[#F3EAD3] text-[#064442] font-price text-[11px] font-semibold uppercase tracking-wider">
+                    Most Popular
+                  </span>
+                )}
+              </div>
+
               <h2 className="font-display text-2xl font-semibold text-[#064442]">
                 {plan.title}
               </h2>
-              <p className="mt-2 text-sm text-[#6D716B]">{plan.subtitle}</p>
+              <p className="mt-2 font-price text-sm text-[#6D716B] leading-relaxed">
+                {plan.subtitle}
+              </p>
 
               <div className="mt-5 p-4 rounded-2xl bg-[#FBF8F0] border border-[#E7DFCF]">
-                <p className="text-lg font-bold text-[#064442]">
+                <p className="font-price text-lg font-bold text-[#064442]">
                   {plan.multiplierLabel}
                 </p>
-                <p className="text-xs text-[#B18B35] font-medium mt-0.5">
+                <p className="font-price text-xs text-[#B18B35] font-semibold mt-1">
                   Deposit: {plan.depositRange}
                 </p>
               </div>
 
-              <ul className="mt-6 space-y-3 flex-1">
+              <ul className="mt-6 space-y-3 flex-1 font-price">
                 {plan.features.map((f) => (
                   <li
                     key={f}
@@ -65,7 +70,7 @@ export default function RentalPlansPage() {
               <Link
                 href="/collections"
                 className={cn(
-                  "mt-8 h-11 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors",
+                  "mt-8 h-11 rounded-full font-price text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors",
                   plan.popular
                     ? "bg-[#064442] text-white hover:bg-[#0C5753]"
                     : "border border-[#064442] text-[#064442] hover:bg-[#064442] hover:text-white"
@@ -78,18 +83,43 @@ export default function RentalPlansPage() {
           ))}
         </div>
 
-        <div className="mt-12 max-w-3xl mx-auto bg-white rounded-3xl border border-[#E7DFCF] p-6 sm:p-8 flex items-start gap-4">
-          <ShieldCheck className="h-6 w-6 text-[#B18B35] shrink-0 mt-1" />
-          <div className="text-sm text-[#6D716B] leading-relaxed">
-            <h3 className="font-display text-lg font-semibold text-[#064442] mb-1">
-              Transparent Deposit &amp; Care Policy
-            </h3>
-            <p>
-              Every rental includes professional dry cleaning and steam pressing
-              before delivery and after return. The refundable security deposit
-              is returned within 2–3 business days after our boutique verifies
-              the garment condition.
-            </p>
+        {/* Policy & Care Strip */}
+        <div className="mt-12 max-w-4xl mx-auto bg-white rounded-3xl border border-[#E7DFCF] p-6 sm:p-8 space-y-5">
+          <div className="flex items-start gap-4">
+            <ShieldCheck className="h-6 w-6 text-[#B18B35] shrink-0 mt-0.5" />
+            <div className="font-price text-sm text-[#6D716B] leading-relaxed">
+              <h3 className="font-display text-xl font-semibold text-[#064442] mb-1">
+                Transparent Deposit, Care &amp; Return Policy
+              </h3>
+              <p>
+                Every rental includes professional dry-cleaning and steam
+                pressing before delivery and after return. The refundable
+                security deposit is returned within 2–3 business days after our
+                boutique verifies garment condition. Late returns beyond the
+                agreed date may incur additional daily extension charges.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[#E7DFCF] flex flex-wrap gap-4 font-price text-xs font-semibold">
+            <Link
+              href="/policies/faqs"
+              className="text-[#064442] hover:text-[#B18B35] inline-flex items-center gap-1"
+            >
+              Read Rental FAQs <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/policies/rental-policy"
+              className="text-[#064442] hover:text-[#B18B35] inline-flex items-center gap-1"
+            >
+              Full Rental Policy <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/policies/terms"
+              className="text-[#064442] hover:text-[#B18B35] inline-flex items-center gap-1"
+            >
+              Terms &amp; Conditions <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </div>

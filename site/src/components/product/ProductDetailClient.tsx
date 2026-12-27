@@ -604,26 +604,36 @@ export function ProductDetailClient({
             </div>
 
             {/* Pricing Row */}
-            <div className="pt-4 border-t border-[#E7DFCF]">
+            <div className="pt-4 border-t border-[#E7DFCF] space-y-2">
               <div className="flex flex-wrap items-baseline gap-2.5">
-                <span className="font-display text-3xl sm:text-4xl font-bold text-[#064442]">
+                <span className="font-price text-3xl sm:text-[2.25rem] font-extrabold text-[#064442] tracking-tight leading-none">
                   {formatINR(currentPrice)}
                 </span>
-                <span className="text-sm font-medium text-[#6D716B]">
+                <span className="font-price text-sm font-medium text-[#6D716B]">
                   / {duration} Days
                 </span>
-                <span className="text-base text-[#6D716B]/80 line-through ml-1">
+                <span className="font-price text-base font-medium text-[#6D716B]/80 line-through ml-1">
                   {formatINR(comparePrice)}
                 </span>
                 {discountPct > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#B18B35] text-white text-[11px] font-bold tracking-wide">
+                  <span className="font-price px-2.5 py-0.5 rounded-full bg-[#B18B35] text-white text-[11px] font-semibold tracking-wide">
                     {discountPct}% OFF
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-[#6D716B]">
-                Rental price for {duration} days (Pick-up &amp; Return)
+              <p className="font-price text-xs font-medium text-[#6D716B]">
+                Rental price for {duration} days (Pick-up &amp; Return) — includes dry-cleaning &amp; steam press.
               </p>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FBF3DF]/80 border border-[#B18B35]/30 font-price text-xs text-[#172D2B]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#B18B35] shrink-0" />
+                <span>
+                  Refundable Security Deposit:{" "}
+                  <strong className="font-bold text-[#064442]">
+                    {formatINR(product.slug === "royal-bridal-lehenga" ? 2000 : product.securityDeposit)}
+                  </strong>{" "}
+                  <span className="text-[#6D716B]">(returned after inspection)</span>
+                </span>
+              </div>
             </div>
 
             {/* Size + Rental Duration side-by-side */}
@@ -1021,9 +1031,9 @@ export function ProductDetailClient({
                         >
                           {p.name}
                         </Link>
-                        <p className="mt-1 text-xs sm:text-sm font-bold text-[#064442]">
+                        <p className="font-price mt-1 text-xs sm:text-sm font-bold text-[#064442]">
                           {formatINR(p.pricePer3Days)}{" "}
-                          <span className="font-normal text-[#6D716B] text-[11px]">
+                          <span className="font-medium text-[#6D716B] text-[11px]">
                             / 3 Days
                           </span>
                         </p>
