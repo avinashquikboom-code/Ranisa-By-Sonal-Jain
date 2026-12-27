@@ -41,12 +41,14 @@ export interface Product {
 export interface HeroSlide {
   id: string;
   eyebrow: string;
+  promoLabel?: string;
   headlineLine1: string;
   headlineLine2: string;
   description: string;
   ctaLabel: string;
   ctaHref: string;
-  image: string;
+  desktopImage: string;
+  mobileImage: string;
   imageAlt: string;
   objectPosition?: string;
 }

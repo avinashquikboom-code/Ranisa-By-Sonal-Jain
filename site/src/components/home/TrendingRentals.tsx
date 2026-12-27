@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "@/components/ui/ProductCard";
@@ -30,16 +28,6 @@ export function TrendingRentals() {
               <ProductCard product={product} priority={idx < 2} />
             </motion.div>
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/collections"
-            className="inline-flex items-center gap-2 h-11 px-7 rounded-full border border-[#064442] text-[#064442] text-sm font-medium hover:bg-[#064442] hover:text-white transition-colors duration-200 group"
-          >
-            <span>View All Designer Outfits</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
         </div>
       </div>
     </section>
