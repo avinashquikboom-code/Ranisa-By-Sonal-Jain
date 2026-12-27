@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
             {[
               { label: "Outfits", value: "512+" },
               { label: "Bookings", value: "428" },
-              { label: "Avg. Rating", value: "4.9★" },
+              { label: "Avg. Rating", value: "4.9" },
             ].map((stat) => (
               <div
                 key={stat.label}

@@ -209,51 +209,55 @@ export function HeroSection() {
         </div>
 
         {/* Right Editorial Model Image (~50%) */}
-        <div className="lg:col-span-6 relative h-[360px] sm:h-[460px] lg:h-[610px] w-full order-1 lg:order-2 overflow-hidden bg-[#F5EFE0]">
+        <div className="lg:col-span-6 relative h-[380px] sm:h-[480px] lg:h-[620px] xl:h-[660px] w-full order-1 lg:order-2 overflow-hidden bg-[#F5EFE0]">
           <div
             ref={heroMediaParallaxRef}
-            className="absolute -inset-y-6 inset-x-0"
+            className="absolute inset-0 w-full h-full"
           >
-          {HERO_SLIDES.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <div
-                key={item.id}
-                aria-hidden={!isActive}
-                className={cn(
-                  "absolute inset-0 w-full h-full transition-all duration-[800ms] ease-out motion-reduce:transition-none",
-                  isActive
-                    ? "opacity-100 translate-x-0 scale-100 z-10"
-                    : "opacity-0 translate-x-6 scale-[1.02] z-0 pointer-events-none"
-                )}
-              >
-                {/* Desktop Banner Image */}
-                <Image
-                  src={item.desktopImage}
-                  alt={item.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+            {HERO_SLIDES.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <div
+                  key={item.id}
+                  aria-hidden={!isActive}
                   className={cn(
-                    "hidden sm:block object-cover",
-                    item.objectPosition ?? "object-top"
+                    "absolute inset-0 w-full h-full transition-opacity duration-[800ms] ease-out motion-reduce:transition-none",
+                    isActive
+                      ? "opacity-100 z-10"
+                      : "opacity-0 z-0 pointer-events-none"
                   )}
-                />
-                {/* Mobile Banner Image */}
-                <Image
-                  src={item.mobileImage}
-                  alt={item.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  sizes="100vw"
-                  className={cn(
-                    "sm:hidden object-cover",
-                    item.objectPosition ?? "object-top"
-                  )}
-                />
-              </div>
-            );
-          })}
+                >
+                  {/* Desktop Banner Image */}
+                  <div className="hidden sm:block relative w-full h-full">
+                    <Image
+                      src={item.desktopImage}
+                      alt={item.imageAlt}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className={cn(
+                        "object-cover",
+                        item.objectPosition ?? "object-top"
+                      )}
+                    />
+                  </div>
+                  {/* Mobile Banner Image */}
+                  <div className="sm:hidden relative w-full h-full">
+                    <Image
+                      src={item.mobileImage}
+                      alt={item.imageAlt}
+                      fill
+                      priority={idx === 0}
+                      sizes="100vw"
+                      className={cn(
+                        "object-cover",
+                        item.objectPosition ?? "object-top"
+                      )}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Soft warm edge blend */}

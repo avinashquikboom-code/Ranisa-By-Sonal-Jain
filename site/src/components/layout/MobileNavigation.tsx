@@ -75,7 +75,7 @@ export function MobileNavigation({
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className="flex items-center justify-between py-3 px-3 rounded-xl text-[#172D2B] font-medium hover:bg-[#F3EAD3]/70 transition-colors"
+                  className="flex items-center justify-between py-3 px-3 rounded-xl text-[#172D2B] font-bold hover:bg-[#F3EAD3]/70 transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     {item.icon && <Sparkles className="h-4 w-4 text-[#B18B35]" />}
@@ -95,7 +95,7 @@ export function MobileNavigation({
                       key={col.id}
                       href={`/collections/${col.slug}`}
                       onClick={onClose}
-                      className="px-3 py-2 rounded-lg bg-white border border-[#E7DFCF] text-xs font-medium text-[#064442] hover:border-[#B18B35] transition-colors"
+                      className="px-3 py-2 rounded-lg bg-white border border-[#E7DFCF] text-xs font-bold text-[#064442] hover:border-[#B18B35] transition-colors"
                     >
                       {col.name}
                     </Link>

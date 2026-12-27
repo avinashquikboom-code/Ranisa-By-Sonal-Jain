@@ -48,7 +48,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full w-full flex flex-col bg-[#FBF8F0] text-[#172D2B] font-sans overflow-x-clip">
+      <body className={`${manrope.className} min-h-full w-full flex flex-col bg-[#FBF8F0] text-[#172D2B] font-sans overflow-x-clip`}>
         <AppProviders>
           <AnnouncementBar />
           <Header />

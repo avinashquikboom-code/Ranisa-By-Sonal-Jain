@@ -69,8 +69,9 @@ export default function StoreSettingsPage() {
               Save Store Info
             </button>
             {saved && (
-              <span className="text-xs font-semibold text-[#159447]">
-                ✓ Updated (preview)
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#159447]">
+                <i className="ri-check-line text-sm" aria-hidden="true" />
+                Updated (preview)
               </span>
             )}
           </div>

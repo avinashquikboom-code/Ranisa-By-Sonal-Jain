@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { AdminProviders } from "@/components/shared/AdminProviders";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -29,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
-      <body className="bg-[#FBF8F0] text-[#172D2B] antialiased">
+    <html lang="en" className={inter.variable}>
+      <body className={`${inter.className} bg-[#FBF8F0] text-[#172D2B] font-sans antialiased`}>
         <AdminProviders>{children}</AdminProviders>
       </body>
     </html>

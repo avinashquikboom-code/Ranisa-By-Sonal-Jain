@@ -468,8 +468,9 @@ export default function FabricEstimationPage() {
             Back
           </Link>
           {savedMsg && (
-            <span className="text-xs font-semibold text-[#159447]">
-              ✓ {savedMsg}
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#159447]">
+              <i className="ri-check-line text-sm" aria-hidden="true" />
+              {savedMsg}
             </span>
           )}
         </div>

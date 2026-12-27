@@ -38,7 +38,7 @@ export function Header() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "relative text-[14px] font-medium transition-colors duration-200 py-1",
+      "relative text-[14px] font-bold transition-colors duration-200 py-1",
       active ? "text-[#064442]" : "text-[#172D2B] hover:text-[#064442]",
       "after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[1.5px] after:bg-[#B18B35] after:origin-left after:transition-transform after:duration-300",
       active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
@@ -114,7 +114,7 @@ export function Header() {
                             className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#FBF8F0] transition-colors group"
                           >
                             <div>
-                              <p className="text-sm font-medium text-[#172D2B] group-hover:text-[#064442]">
+                              <p className="text-sm font-bold text-[#172D2B] group-hover:text-[#064442]">
                                 {col.name}
                               </p>
                               <p className="text-[11px] text-[#6D716B] line-clamp-1">
@@ -131,7 +131,7 @@ export function Header() {
                         <Link
                           href="/virtual-try-on"
                           onClick={() => setDropdownOpen(false)}
-                          className="text-xs font-medium text-[#064442] hover:text-[#B18B35] transition-colors"
+                          className="text-xs font-bold text-[#064442] hover:text-[#B18B35] transition-colors"
                         >
                           Explore Virtual Try-On Studio →
                         </Link>

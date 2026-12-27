@@ -327,7 +327,7 @@ export default function BookingConfirmationPage() {
             Your outfit has been successfully booked.
           </p>
           <p className="mt-0.5 text-sm sm:text-base text-[#6D716B]">
-            We&apos;re excited to be a part of your special occasion! ✨
+            We&apos;re excited to be a part of your special occasion.
           </p>
 
           {/* Booking ID Pill with Copy Button */}

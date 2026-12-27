@@ -70,8 +70,9 @@ export function Header() {
         </button>
 
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-bold text-[#172D2B] truncate">
-            👋 Welcome, Admin
+          <h1 className="text-base sm:text-lg font-bold text-[#172D2B] truncate inline-flex items-center gap-2">
+            <i className="ri-vip-crown-2-line text-[#B18B35] text-lg shrink-0" aria-hidden="true" />
+            <span>Welcome, Admin</span>
           </h1>
           <p className="hidden sm:block text-xs text-[#6D716B] truncate">
             Here&apos;s what&apos;s happening at Ranisa today.

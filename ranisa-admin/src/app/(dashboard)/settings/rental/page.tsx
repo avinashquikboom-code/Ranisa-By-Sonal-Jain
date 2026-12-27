@@ -60,8 +60,9 @@ export default function RentalSettingsPage() {
               Save Configuration
             </button>
             {saved && (
-              <span className="text-xs font-semibold text-[#159447]">
-                ✓ Saved (preview)
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#159447]">
+                <i className="ri-check-line text-sm" aria-hidden="true" />
+                Saved (preview)
               </span>
             )}
           </div>

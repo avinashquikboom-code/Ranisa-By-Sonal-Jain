@@ -1,7 +1,7 @@
 "use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { faLocationDot, faPhone, faStar } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { BRAND } from "@/data/site";
 
@@ -19,11 +19,13 @@ export function AnnouncementBar() {
         </div>
 
         {/* Center: Message */}
-        <p className="text-center mx-auto truncate font-medium tracking-wide text-white/95">
-          <span className="text-[#D4B86A] mr-1">✨</span>
-          Premium Designer Outfits on Rent for Weddings, Parties &amp; Special
-          Occasions
-          <span className="text-[#D4B86A] ml-1">✨</span>
+        <p className="text-center mx-auto truncate font-medium tracking-wide text-white/95 inline-flex items-center gap-2">
+          <FontAwesomeIcon icon={faStar} className="h-2.5 w-2.5 text-[#D4B86A] shrink-0" aria-hidden="true" />
+          <span>
+            Premium Designer Outfits on Rent for Weddings, Parties &amp; Special
+            Occasions
+          </span>
+          <FontAwesomeIcon icon={faStar} className="h-2.5 w-2.5 text-[#D4B86A] shrink-0" aria-hidden="true" />
         </p>
 
         {/* Right: Phone + Socials */}

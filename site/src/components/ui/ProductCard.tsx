@@ -67,7 +67,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           href={`/product/${product.slug}`}
           className="block group-hover:text-[#0C5753] transition-colors"
         >
-          <h3 className="font-display text-base sm:text-[1.08rem] font-semibold text-[#172D2B] line-clamp-1">
+          <h3 className="font-sans text-base sm:text-[1.02rem] font-semibold text-[#172D2B] line-clamp-1">
             {product.name}
           </h3>
         </Link>
