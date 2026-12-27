@@ -24,6 +24,7 @@ export function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
     if (pathname.startsWith("/bookings")) setOpenMenu("bookings");
     else if (pathname.startsWith("/customers")) setOpenMenu("customers");
     else if (pathname.startsWith("/outfits")) setOpenMenu("outfits");
+    else if (pathname.startsWith("/measurements")) setOpenMenu("measurements");
     else if (pathname.startsWith("/content")) setOpenMenu("content");
     else if (pathname.startsWith("/settings")) setOpenMenu("settings");
   }, [pathname]);

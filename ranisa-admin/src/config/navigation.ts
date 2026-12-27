@@ -53,6 +53,17 @@ export const ADMIN_NAV: NavItem[] = [
     ],
   },
   {
+    id: "measurements",
+    label: "Measurement & Fabric",
+    href: "/measurements",
+    icon: "ri-ruler-2-line",
+    children: [
+      { label: "Customer Measurement", href: "/measurements" },
+      { label: "Fabric Estimation", href: "/measurements/fabric-estimation" },
+      { label: "Measurement Templates", href: "/measurements/templates" },
+    ],
+  },
+  {
     id: "availability",
     label: "Availability Calendar",
     href: "/availability",
