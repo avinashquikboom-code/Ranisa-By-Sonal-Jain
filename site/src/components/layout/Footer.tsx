@@ -7,6 +7,14 @@ import {
   faPhone,
   faEnvelope,
   faLocationDot,
+  faHouse,
+  faShirt,
+  faCalendarDays,
+  faWandMagicSparkles,
+  faCircleInfo,
+  faFileLines,
+  faCircleQuestion,
+  faClock,
 } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { RanisaLogo } from "@/components/ui/RanisaLogo";
@@ -68,82 +76,131 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Mobile 2-column wrapper for Quick Links + Information (unwrapped via md:contents) */}
-          <div className="grid grid-cols-2 gap-6 md:contents">
+          {/* Mobile 2-column wrapper for Quick Links + Information (unwrapped on md+) */}
+          <div className="grid grid-cols-[1fr_auto_1fr] gap-x-4 md:contents">
             {/* Column 2: Quick Links */}
-            <div className="text-center md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+            <div className="text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
               <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
                 Quick Links
               </h3>
-              <ul className="space-y-2.5 text-sm text-white/85">
+              <ul className="space-y-2.5 text-[13px] sm:text-sm text-white/85">
                 <li>
-                  <Link href="/" className="hover:text-[#D4B86A] transition-colors">
-                    Home
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
+                  >
+                    <FontAwesomeIcon
+                      icon={faHouse}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Home</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/collections"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    Collections
+                    <FontAwesomeIcon
+                      icon={faShirt}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Collections</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/rental-plans"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    Rental Plans
+                    <FontAwesomeIcon
+                      icon={faCalendarDays}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Rental Plans</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/virtual-try-on"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    Virtual Try-On
+                    <FontAwesomeIcon
+                      icon={faWandMagicSparkles}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Virtual Try-On</span>
                   </Link>
                 </li>
               </ul>
             </div>
 
+            {/* Subtle vertical gold divider on mobile only */}
+            <div
+              className="md:hidden w-px self-stretch bg-gradient-to-b from-transparent via-[#B18B35]/45 to-transparent"
+              aria-hidden="true"
+            />
+
             {/* Column 3: Information */}
-            <div className="text-center md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
+            <div className="text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
               <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
                 Information
               </h3>
-              <ul className="space-y-2.5 text-sm text-white/85">
+              <ul className="space-y-2.5 text-[13px] sm:text-sm text-white/85">
                 <li>
                   <Link
                     href="/how-it-works"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    How It Works
+                    <FontAwesomeIcon
+                      icon={faCircleInfo}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>How It Works</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/policies/rental-policy"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    Rental Policy
+                    <FontAwesomeIcon
+                      icon={faFileLines}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Rental Policy</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/policies/terms"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    Terms &amp; Conditions
+                    <FontAwesomeIcon
+                      icon={faFileLines}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>Terms &amp; Conditions</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/policies/faqs"
-                    className="hover:text-[#D4B86A] transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-[#D4B86A] transition-colors"
                   >
-                    FAQs
+                    <FontAwesomeIcon
+                      icon={faCircleQuestion}
+                      className="h-3.5 w-3.5 text-[#D4B86A] shrink-0 md:hidden"
+                      aria-hidden="true"
+                    />
+                    <span>FAQs</span>
                   </Link>
                 </li>
               </ul>
@@ -152,18 +209,19 @@ export function Footer() {
 
           {/* Column 4: Contact Us */}
           <div className="md:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5 text-center md:text-left">
+            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5 text-left">
               Contact Us
             </h3>
             <ul className="space-y-2.5 md:space-y-3 text-sm text-white/85">
               <li>
                 <a
                   href={BRAND.phoneHref}
-                  className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors"
+                  className="flex md:inline-flex items-center justify-start gap-3 w-full md:w-auto min-h-[44px] md:min-h-0 px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/35 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors"
                 >
                   <FontAwesomeIcon
                     icon={faPhone}
                     className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
+                    aria-hidden="true"
                   />
                   <span>{BRAND.phone}</span>
                 </a>
@@ -171,20 +229,22 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors break-all"
+                  className="flex md:inline-flex items-center justify-start gap-3 w-full md:w-auto min-h-[44px] md:min-h-0 px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/35 md:border-0 bg-white/5 md:bg-transparent hover:text-[#D4B86A] transition-colors break-all"
                 >
                   <FontAwesomeIcon
                     icon={faEnvelope}
                     className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
+                    aria-hidden="true"
                   />
                   <span>{BRAND.email}</span>
                 </a>
               </li>
               <li>
-                <div className="flex md:inline-flex items-center justify-center md:justify-start gap-2.5 w-full md:w-auto px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/25 md:border-0 bg-white/5 md:bg-transparent">
+                <div className="flex md:inline-flex items-center justify-start gap-3 w-full md:w-auto min-h-[44px] md:min-h-0 px-4 py-2.5 md:p-0 rounded-xl md:rounded-none border border-[#D4B86A]/35 md:border-0 bg-white/5 md:bg-transparent">
                   <FontAwesomeIcon
                     icon={faLocationDot}
                     className="h-3.5 w-3.5 text-[#D4B86A] shrink-0"
+                    aria-hidden="true"
                   />
                   <span>{BRAND.location}</span>
                 </div>
@@ -194,16 +254,27 @@ export function Footer() {
 
           {/* Column 5: Follow Us */}
           <div className="flex flex-col items-center text-center md:col-span-3 lg:col-span-1 lg:items-start lg:text-left lg:border-l lg:border-[#B18B35]/25 lg:pl-7">
-            <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide mb-3.5">
-              Follow Us
-            </h3>
+            <div className="flex items-center justify-center lg:justify-start gap-3 w-full mb-3.5">
+              <span
+                className="md:hidden h-px flex-1 max-w-[64px] bg-gradient-to-r from-transparent to-[#D4B86A]/65"
+                aria-hidden="true"
+              />
+              <h3 className="font-display text-base font-semibold text-[#D4B86A] tracking-wide whitespace-nowrap">
+                Follow Us
+              </h3>
+              <span
+                className="md:hidden h-px flex-1 max-w-[64px] bg-gradient-to-l from-transparent to-[#D4B86A]/65"
+                aria-hidden="true"
+              />
+            </div>
+
             <div className="flex items-center justify-center lg:justify-start gap-3">
               <a
                 href={BRAND.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Ranisa on Instagram"
-                className="h-10 w-10 rounded-full border border-[#D4B86A]/50 flex items-center justify-center text-white hover:bg-[#B18B35] hover:border-[#B18B35] transition-colors"
+                className="h-10 w-10 rounded-full border border-[#D4B86A]/60 flex items-center justify-center text-white hover:bg-[#B18B35] hover:border-[#B18B35] transition-colors"
               >
                 <FontAwesomeIcon icon={faInstagram} className="h-4 w-4" />
               </a>
@@ -212,27 +283,79 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with Ranisa on WhatsApp"
-                className="h-10 w-10 rounded-full border border-[#D4B86A]/50 flex items-center justify-center text-white hover:bg-[#B18B35] hover:border-[#B18B35] transition-colors"
+                className="h-10 w-10 rounded-full border border-[#D4B86A]/60 flex items-center justify-center text-white hover:bg-[#B18B35] hover:border-[#B18B35] transition-colors"
               >
                 <FontAwesomeIcon icon={faWhatsapp} className="h-4 w-4" />
               </a>
             </div>
-            <p className="mt-4 text-xs text-white/65">{BRAND.hours}</p>
+
+            {/* Mobile: outlined store timings pill; Tablet/Desktop: plain text */}
+            <p className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4B86A]/40 bg-white/5 text-xs text-white/85 whitespace-nowrap md:px-0 md:py-0 md:border-0 md:bg-transparent md:text-white/65 md:whitespace-normal">
+              <FontAwesomeIcon
+                icon={faClock}
+                className="h-3 w-3 text-[#D4B86A] shrink-0 md:hidden"
+                aria-hidden="true"
+              />
+              <span>{BRAND.hours}</span>
+            </p>
           </div>
         </motion.div>
 
+        {/* Mobile ornamental gold lotus divider */}
+        <div
+          className="md:hidden mt-9 flex items-center justify-center gap-3"
+          aria-hidden="true"
+        >
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B18B35]/60" />
+          <svg
+            viewBox="0 0 36 22"
+            fill="none"
+            className="w-8 h-5 text-[#D4B86A] shrink-0"
+          >
+            <path
+              d="M18 3C20.5 8 20.5 14 18 19C15.5 14 15.5 8 18 3Z"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              fill="rgba(212,184,106,0.18)"
+            />
+            <path
+              d="M18 19C12 16 8 11 6 6C11 7 15 11 18 19Z"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
+            <path
+              d="M18 19C24 16 28 11 30 6C25 7 21 11 18 19Z"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
+            <line
+              x1="4"
+              y1="20"
+              x2="32"
+              y2="20"
+              stroke="currentColor"
+              strokeWidth="0.9"
+            />
+          </svg>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B18B35]/60" />
+        </div>
+
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 lg:mt-12 pt-6 border-t border-[#B18B35]/25 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left text-xs text-white/70">
+        <div className="mt-5 md:mt-10 lg:mt-12 md:pt-6 md:border-t md:border-[#B18B35]/25 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left text-xs text-white/70">
           <p>
             © {year} {BRAND.fullName}. All rights reserved.
           </p>
-          <div className="flex items-center justify-center gap-5">
+          <div className="flex items-center justify-center gap-4 md:gap-5">
             <Link
               href="/policies/privacy-policy"
               className="hover:text-[#D4B86A] transition-colors"
             >
               Privacy Policy
             </Link>
+            <span
+              className="md:hidden h-3 w-px bg-[#D4B86A]/45"
+              aria-hidden="true"
+            />
             <Link
               href="/policies/terms"
               className="hover:text-[#D4B86A] transition-colors"
