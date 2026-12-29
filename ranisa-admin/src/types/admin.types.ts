@@ -31,12 +31,33 @@ export interface BookingRecord {
   eventType: string;
 }
 
+export const PURPOSE_OF_VISIT_OPTIONS = [
+  "Wedding Outfit Trial",
+  "Bridal Outfit Consultation",
+  "Party Wear Trial",
+  "Designer Saree Trial",
+  "Festival Outfit Trial",
+  "Outfit Collection Enquiry",
+  "General Store Visit",
+  "Other",
+] as const;
+
+export type PurposeOfVisit = (typeof PURPOSE_OF_VISIT_OPTIONS)[number];
+
 export interface CustomerRecord {
   id: string;
   name: string;
   phone: string;
   email: string;
-  city: string;
+  dob: string; // yyyy-MM-dd
+  purposeOfVisit: PurposeOfVisit;
+  customPurpose?: string;
+  registrationDate: string; // yyyy-MM-dd
+  registeredAt?: string; // ISO timestamp for date + time
+  source?: "QR" | "Admin";
+  formName?: string;
+  qrRef?: string;
+  city?: string;
   totalBookings: number;
   totalSpent: number;
   lastEvent: string;

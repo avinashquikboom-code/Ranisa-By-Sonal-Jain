@@ -38,6 +38,7 @@ export const ADMIN_NAV: NavItem[] = [
     children: [
       { label: "All Customers", href: "/customers" },
       { label: "Add Customer", href: "/customers/new" },
+      { label: "QR Registration", href: "/customers/qr-registration" },
     ],
   },
   {

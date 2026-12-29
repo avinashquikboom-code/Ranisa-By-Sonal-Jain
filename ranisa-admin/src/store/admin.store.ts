@@ -25,6 +25,7 @@ interface AdminStore {
 
   customers: CustomerRecord[];
   addCustomer: (c: CustomerRecord) => void;
+  updateCustomer: (id: string, patch: Partial<CustomerRecord>) => void;
 
   outfits: OutfitRecord[];
   addOutfit: (o: OutfitRecord) => void;
@@ -54,6 +55,12 @@ export const useAdminStore = create<AdminStore>()(
       customers: INITIAL_CUSTOMERS,
       addCustomer: (c) =>
         set((s) => ({ customers: [c, ...s.customers] })),
+      updateCustomer: (id, patch) =>
+        set((s) => ({
+          customers: s.customers.map((c) =>
+            c.id === id ? { ...c, ...patch } : c
+          ),
+        })),
 
       outfits: INITIAL_OUTFITS,
       addOutfit: (o) =>
