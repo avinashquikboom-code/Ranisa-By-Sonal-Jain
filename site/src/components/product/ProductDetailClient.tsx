@@ -18,6 +18,7 @@ import {
   Camera,
   Calendar,
   CalendarCheck,
+  CalendarDays,
   ShieldCheck,
   Gift,
   Truck,
@@ -42,6 +43,7 @@ import { useMounted } from "@/hooks/useMounted";
 import { FAQS } from "@/data/site";
 import { PRODUCTS } from "@/data/products";
 import { virtualTryOnService } from "@/services/api";
+import { BookAppointmentModal } from "@/components/product/BookAppointmentModal";
 
 import "swiper/css";
 
@@ -134,6 +136,7 @@ export function ProductDetailClient({
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [appointmentOpen, setAppointmentOpen] = useState(false);
 
   // Selection state
   const defaultSize: OutfitSize = product.availableSizes.includes("M")
@@ -815,6 +818,18 @@ export function ProductDetailClient({
               </button>
             </div>
 
+            {/* Book Boutique Appointment Button */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setAppointmentOpen(true)}
+                className="w-full h-12 rounded-xl bg-[#FBF8F0] border-[1.5px] border-[#064442] text-[#064442] text-sm font-semibold hover:bg-[#064442] hover:text-white transition-colors inline-flex items-center justify-center gap-2 cursor-pointer group"
+              >
+                <CalendarDays className="h-4 w-4 text-[#B18B35] group-hover:text-[#D4B86A] transition-colors" />
+                <span>Book Appointment</span>
+              </button>
+            </div>
+
             {/* 4 Product Benefits Strip */}
             <div className="pt-4 border-t border-[#E7DFCF] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0">
               {[
@@ -1128,6 +1143,11 @@ export function ProductDetailClient({
           </div>
         </div>
       )}
+      <BookAppointmentModal
+        open={appointmentOpen}
+        onClose={() => setAppointmentOpen(false)}
+        product={product}
+      />
     </div>
   );
 }

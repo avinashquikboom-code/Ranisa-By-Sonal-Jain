@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type {
+  AppointmentRecord,
   BookingRecord,
   CartItem,
   SavedAddress,
@@ -21,6 +22,9 @@ interface RanisaStore {
 
   bookings: BookingRecord[];
   addBooking: (booking: BookingRecord) => void;
+
+  appointments: AppointmentRecord[];
+  addAppointment: (appointment: AppointmentRecord) => void;
 
   addresses: SavedAddress[];
   addAddress: (address: SavedAddress) => void;
@@ -66,6 +70,12 @@ export const useRanisaStore = create<RanisaStore>()(
       bookings: [],
       addBooking: (booking) =>
         set((state) => ({ bookings: [booking, ...state.bookings] })),
+
+      appointments: [],
+      addAppointment: (appointment) =>
+        set((state) => ({
+          appointments: [appointment, ...state.appointments],
+        })),
 
       addresses: [
         {

@@ -132,3 +132,40 @@ export interface TryOnResponse {
   message: string;
   resultImageUrl?: string;
 }
+
+export interface AppointmentRecord {
+  id: string;
+  referenceNumber: string;
+  productId: string;
+  productName: string;
+  productImage: string;
+  productSlug: string;
+  appointmentDate: string; // yyyy-MM-dd
+  timeSlot: string; // e.g. "11:00 AM"
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  notes?: string;
+  createdAt: string;
+  mode: "preview" | "live";
+}
+
+export interface AppointmentRequest {
+  productId: string;
+  productName: string;
+  productImage: string;
+  productSlug: string;
+  appointmentDate: string;
+  timeSlot: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  notes?: string;
+}
+
+export interface AppointmentResponse {
+  success: boolean;
+  mode: "preview" | "live";
+  appointment?: AppointmentRecord;
+  error?: string;
+}
